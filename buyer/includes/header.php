@@ -22,7 +22,15 @@ $current_page = basename($_SERVER['PHP_SELF']);
 </head>
 <body class="bg-gray-100">
     <div class="flex h-screen overflow-hidden">
-        <aside class="w-64 bg-white shadow-lg fixed h-full overflow-y-auto">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="fixed top-5 left-4 z-50 lg:hidden bg-blue-600 text-white p-2.5 rounded-lg shadow-lg hover:bg-blue-700 transition">
+            <i class="fas fa-bars text-lg"></i>
+        </button>
+
+        <!-- Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+
+        <aside id="sidebar" class="w-64 bg-white shadow-lg fixed h-full overflow-y-auto z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
             <div class="p-6 border-b">
                 <a href="<?php echo SITE_URL; ?>/buyer/index.php" class="flex items-center space-x-2">
                     <i class="fas fa-home text-2xl text-blue-600"></i>
@@ -54,9 +62,9 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 </ul>
             </nav>
         </aside>
-        <div class="flex-1 ml-64 overflow-y-auto">
+        <div class="flex-1 lg:ml-64 overflow-y-auto">
             <header class="bg-white shadow-sm sticky top-0 z-10">
-                <div class="flex justify-between items-center px-8 py-4">
+                <div class="flex justify-between items-center px-4 pl-16 lg:pl-8 py-4">
                     <h1 class="text-2xl font-bold text-gray-800"><?php echo isset($page_title) ? $page_title : 'Dashboard'; ?></h1>
                     <div class="flex items-center space-x-3">
                         <div class="text-right">
@@ -76,4 +84,4 @@ $current_page = basename($_SERVER['PHP_SELF']);
                 </div>
             </div>
             <?php endif; ?>
-            <main class="p-8">
+            <main class="p-4 lg:p-8">

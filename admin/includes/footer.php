@@ -9,8 +9,21 @@
         </div>
     </div>
 
-    <!-- Auto-hide flash messages -->
+    <!-- Mobile Menu Toggle Script -->
     <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            sidebarOverlay.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        // Auto-hide flash messages
         setTimeout(function() {
             const alerts = document.querySelectorAll('[role="alert"]');
             alerts.forEach(alert => {
