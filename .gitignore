@@ -1,0 +1,24 @@
+# Uploaded files
+uploads/properties/*
+uploads/profiles/*
+!uploads/properties/.gitkeep
+!uploads/profiles/.gitkeep
+
+# Configuration files (if they contain sensitive data)
+# config/database.php
+
+# Cache and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System files
+.htaccess.backup
+error_log

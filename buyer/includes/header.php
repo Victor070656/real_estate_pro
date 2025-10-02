@@ -1,0 +1,79 @@
+<?php
+if (!defined('BUYER_PANEL')) {
+    die('Direct access not permitted');
+}
+$current_page = basename($_SERVER['PHP_SELF']);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo isset($page_title) ? $page_title . ' - My Account' : 'My Account'; ?> - <?php echo SITE_NAME; ?></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .sidebar-link { transition: all 0.3s ease; }
+        .sidebar-link:hover { background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; }
+        .sidebar-link.active { background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; color: #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-white shadow-lg fixed h-full overflow-y-auto">
+            <div class="p-6 border-b">
+                <a href="<?php echo SITE_URL; ?>/buyer/index.php" class="flex items-center space-x-2">
+                    <i class="fas fa-home text-2xl text-blue-600"></i>
+                    <div>
+                        <div class="font-bold text-gray-800"><?php echo SITE_NAME; ?></div>
+                        <div class="text-xs text-gray-500">My Account</div>
+                    </div>
+                </a>
+            </div>
+            <nav class="p-4">
+                <ul class="space-y-2">
+                    <li><a href="<?php echo SITE_URL; ?>/buyer/index.php" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 <?php echo $current_page == 'index.php' ? 'active' : ''; ?>">
+                        <i class="fas fa-tachometer-alt w-5"></i><span>Dashboard</span></a></li>
+                    <li><a href="<?php echo SITE_URL; ?>/buyer/favorites.php" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 <?php echo $current_page == 'favorites.php' ? 'active' : ''; ?>">
+                        <i class="fas fa-heart w-5"></i><span>Favorites</span></a></li>
+                    <li><a href="<?php echo SITE_URL; ?>/buyer/bookings.php" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 <?php echo $current_page == 'bookings.php' ? 'active' : ''; ?>">
+                        <i class="fas fa-calendar-check w-5"></i><span>My Bookings</span></a></li>
+                    <li><a href="<?php echo SITE_URL; ?>/buyer/inquiries.php" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 <?php echo $current_page == 'inquiries.php' ? 'active' : ''; ?>">
+                        <i class="fas fa-envelope w-5"></i><span>My Inquiries</span></a></li>
+                </ul>
+                <div class="border-t my-4"></div>
+                <ul class="space-y-2">
+                    <li><a href="<?php echo SITE_URL; ?>/properties.php" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700">
+                        <i class="fas fa-search w-5"></i><span>Browse Properties</span></a></li>
+                    <li><a href="<?php echo SITE_URL; ?>/index.php" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700">
+                        <i class="fas fa-globe w-5"></i><span>Home</span></a></li>
+                    <li><a href="<?php echo SITE_URL; ?>/logout.php" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg text-red-600">
+                        <i class="fas fa-sign-out-alt w-5"></i><span>Logout</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+        <div class="flex-1 ml-64 overflow-y-auto">
+            <header class="bg-white shadow-sm sticky top-0 z-10">
+                <div class="flex justify-between items-center px-8 py-4">
+                    <h1 class="text-2xl font-bold text-gray-800"><?php echo isset($page_title) ? $page_title : 'Dashboard'; ?></h1>
+                    <div class="flex items-center space-x-3">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-gray-800"><?php echo htmlspecialchars($current_user['name']); ?></div>
+                            <div class="text-xs text-gray-500">Buyer</div>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                            <?php echo substr($current_user['name'], 0, 1); ?>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <?php $flash = getFlash(); if ($flash): ?>
+            <div class="mx-8 mt-4">
+                <div class="<?php echo $flash['type'] === 'success' ? 'bg-green-100 border-green-400 text-green-700' : 'bg-red-100 border-red-400 text-red-700'; ?> border px-4 py-3 rounded" role="alert">
+                    <?php echo htmlspecialchars($flash['message']); ?>
+                </div>
+            </div>
+            <?php endif; ?>
+            <main class="p-8">
